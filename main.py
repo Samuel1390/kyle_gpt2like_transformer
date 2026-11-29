@@ -12,6 +12,7 @@ from model import Config, GPT2
 # =============================================================================
 TOKENIZER_NAME = "DeepESP/gpt2-spanish"
 WEIGHTS_DRIVE_URL = "https://drive.google.com/file/d/1VKzTEtBLoaw_ws93LObVEMCgbFeYEAJ_/view?usp=sharing"
+WEIGHTS_DRIVE_ID = "1VKzTEtBLoaw_ws93LObVEMCgbFeYEAJ_"
 WEIGHTS_DIR = "./params"
 WEIGHTS_FILE = "gpt2_best.pt"
 WEIGHTS_PATH = os.path.join(WEIGHTS_DIR, WEIGHTS_FILE)
@@ -32,14 +33,12 @@ def get_device() -> torch.device:
     return torch.device("cpu")
 
 
+
 def ensure_weights():
     os.makedirs(WEIGHTS_DIR, exist_ok=True)
     if not os.path.exists(WEIGHTS_PATH):
-        if "PEGA_AQUI" in WEIGHTS_DRIVE_URL:
-            print("ERROR: Configura WEIGHTS_DRIVE_URL en main.py con el enlace público de Google Drive.")
-            sys.exit(1)
         print(f"Descargando {WEIGHTS_FILE} desde Google Drive (solo la primera vez)...")
-        gdown.download(url=WEIGHTS_DRIVE_URL, output=WEIGHTS_PATH, fuzzy=True, quiet=False)
+        gdown.download(id=WEIGHTS_DRIVE_ID, output=WEIGHTS_PATH, quiet=False)
 
 
 @torch.no_grad()
